@@ -121,7 +121,19 @@ namespace LGC.PTI.GraphQL.Transport.Tests
             var result = await ExpectSuccessAsync(new GraphQLEmployeeApiSrv(fake).TryGetEmployees());
             Assert.AreEqual("99990001", result.Single().EmployeeNumber);
             Assert.AreEqual("pti", result.Single().Department);
+            Assert.AreEqual("00123", result.Single().Pin);
             Assert.True(result.Single().Active);
+        }
+
+        [Test]
+        public async Task GetEmployee_PreservesRemotePinForUpdateComparison()
+        {
+            var fake = new FakeClient { Employees = new[] { ServerEmployee() } };
+            var result = await ExpectSuccessAsync(new GraphQLEmployeeApiSrv(fake)
+                .TryGetEmployee("99990001"));
+
+            Assert.AreEqual("00123", result.Pin);
+            Assert.False(result.Deleted);
         }
 
         [Test]

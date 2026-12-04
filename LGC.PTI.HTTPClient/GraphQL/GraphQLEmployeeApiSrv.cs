@@ -105,6 +105,7 @@ namespace LGC.PTI.HTTPClient.GraphQL
         private static EmployeeInDto ToDto(Employee source) => new EmployeeInDto
         {
             EmployeeNumber = source.Number,
+            Pin = source.Pin,
             FirstName = source.FirstName,
             LastName = source.LastName,
             Department = source.DepartmentNumber,
@@ -115,6 +116,7 @@ namespace LGC.PTI.HTTPClient.GraphQL
         private static EmployeeInDto ToDto(PtiEmployeeSnapshot source) => new EmployeeInDto
         {
             EmployeeNumber = source.Number,
+            Pin = source.Pin,
             FirstName = source.FirstName,
             LastName = source.LastName,
             Department = source.DepartmentNumber,

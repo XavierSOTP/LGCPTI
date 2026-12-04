@@ -14,6 +14,14 @@ public sealed class EmployeeInDto : EmployeeBaseDto
     [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
     public bool Active { get; set; }
 
+    /// <summary>
+    /// PTI GraphQL PIN for comparing updates without losing leading zeroes.
+    /// This read-only projection is never serialized to legacy REST JSON or logged.
+    /// If the PIN is unavailable, a no-op update cannot be established safely.
+    /// </summary>
+    [JsonIgnore]
+    public string Pin { get; set; }
+
     /// <summary>PTI GraphQL deletion state; null means unknown.</summary>
     [JsonIgnore]
     public bool? Deleted { get; set; }

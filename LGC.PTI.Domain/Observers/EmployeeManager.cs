@@ -146,6 +146,14 @@ public sealed class EmployeeManager : IEmployeeManager
                 return;
             }
 
+            if (EmployeeSyncChangeDetector.Matches(empOutDto, matchingEmployees[0]))
+            {
+                Logger.LogInformation(
+                    "Employee unchanged in PTI. Skipping update. EmployeeNumber: {EmployeeNumber}",
+                    entity.EmployeeNumber);
+                return;
+            }
+
             var action = CRUDAction.Updated;
 
             Logger.LogInformation("Employee already exists in PTI. Updating Employee. EmployeeNumber: {EmployeeNumber}", entity.EmployeeNumber);
@@ -249,6 +257,14 @@ public sealed class EmployeeManager : IEmployeeManager
                 return;
             }
 
+            if (EmployeeSyncChangeDetector.Matches(empOutDto, existingEmployee))
+            {
+                Logger.LogInformation(
+                    "Employee unchanged in PTI. Skipping update. EmployeeNumber: {EmployeeNumber}",
+                    entity.EmployeeNumber);
+                return;
+            }
+
             var action = CRUDAction.Updated;
 
             Logger.LogInformation("Employee found in PTI. Updating Employee. EmployeeNumber: {EmployeeNumber}", entity.EmployeeNumber);
@@ -345,6 +361,14 @@ public sealed class EmployeeManager : IEmployeeManager
         {
             Logger.LogWarning(
                 "Deactivation skipped because PTI employee is deleted or deletion state is unknown. EmployeeNumber: {EmployeeNumber}",
+                empEntity.EmployeeNumber);
+            return;
+        }
+
+        if (!employee.Active)
+        {
+            Logger.LogInformation(
+                "Employee is already inactive in PTI. Skipping deactivation. EmployeeNumber: {EmployeeNumber}",
                 empEntity.EmployeeNumber);
             return;
         }
