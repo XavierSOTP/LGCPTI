@@ -133,7 +133,7 @@ namespace LGC.PTI.GraphQL.Transport.Tests
                 .TryGetEmployee("99990001"));
 
             Assert.AreEqual("00123", result.Pin);
-            Assert.False(result.Deleted);
+            Assert.AreEqual(false, result.Deleted);
         }
 
         [Test]
